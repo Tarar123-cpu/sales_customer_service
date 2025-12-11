@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="fw-bold mb-4">Dashboard Overview</h2>
+
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card text-center p-3">
+            <h5>Total Sales</h5>
+            <p class="display-6 text-success">PKR {{ total_sales }}</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center p-3">
+            <h5>Pending Inquiries</h5>
+            <p class="display-6 text-warning">{{ pending_complaints }}</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center p-3">
+            <h5>Total Customers</h5>
+            <p class="display-6 text-info">{{ total_customers }}</p>
+        </div>
+    </div>
+</div>
+
+<hr>
+
+<h5>Monthly Sales</h5>
+<canvas id="salesChart"></canvas>
+
+<h5 class="mt-4">Complaint Status</h5>
+<canvas id="complaintChart"></canvas>
+
+<!-- Include Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    // Pass data from Flask
+    const salesMonths = {{ months|tojson }};
+    const salesData = {{ monthly_sales|tojson }};
+    const complaintData = {{ complaint_status|tojson }};
+
+    // Monthly Sales Bar Chart
+    const ctxSales = document.getElementById('salesChart').getContext('2d');
+    const salesChart = new Chart(ctxSales, {
+        type: 'bar',
+        data: {
+            labels: salesMonths,
+            datasets: [{
+                label: 'Monthly Sales (PKR)',
+                data: salesData,
+                backgroundColor: 'rgba(54, 162, 235, 0.6)',
+                borderColor: 'rgba(54, 162, 235, 1)',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { display: true },
+                title: { display: true, text: 'Monthly Sales Overview' }
+            },
+            scales: {
+                y: { beginAtZero: true }
+            }
+        }
+    });
+
+    // Complaint Status Pie Chart
+    const ctxComplaint = document.getElementById('complaintChart').getContext('2d');
+    const complaintChart = new Chart(ctxComplaint, {
+        type: 'pie',
+        data: {
+            labels: ['Received', 'In Progress', 'Resolved'],
+            datasets: [{
+                label: 'Complaints',
+                data: complaintData,
+                backgroundColor: [
+                    'rgba(255, 99, 132, 0.6)',
+                    'rgba(255, 206, 86, 0.6)',
+                    'rgba(75, 192, 192, 0.6)'
+                ],
+                borderColor: [
+                    'rgba(255, 99, 132, 1)',
+                    'rgba(255, 206, 86, 1)',
+                    'rgba(75, 192, 192, 1)'
+                ],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { position: 'bottom' },
+                title: { display: true, text: 'Complaint Status' }
+            }
+        }
+    });
+</script>
+
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="fw-bold mb-4">Returns</h2>
+
+<div class="card p-4 mb-4 shadow-sm">
+    <form method="POST" action="{{ url_for('returns') }}">
+        <div class="mb-3">
+            <label class="form-label">Sale ID</label>
+            <input type="number" class="form-control" name="sale_id" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Product ID</label>
+            <input type="number" class="form-control" name="product_id" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Reason</label>
+            <textarea class="form-control" name="reason" placeholder="Enter reason for return" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-warning w-100">Add Return</button>
+    </form>
+</div>
+
+<div class="card shadow-sm p-4">
+    <h4 class="mb-3">All Returns</h4>
+    <div class="table-responsive">
+        <table class="table table-striped table-bordered table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Sale ID</th>
+                    <th>Product ID</th>
+                    <th>Reason</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for r in returns %}
+                <tr>
+                    <td>{{ r.id }}</td>
+                    <td>{{ r.sale_id }}</td>
+                    <td>{{ r.product_id }}</td>
+                    <td>{{ r.reason }}</td>
+                    <td>{{ r.status }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}
